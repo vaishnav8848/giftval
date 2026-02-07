@@ -1,0 +1,74 @@
+:root {
+    --gold: #d4af37;
+    --gold-gradient: linear-gradient(135deg, #8a6e2f 0%, #fcf6ba 45%, #d4af37 70%, #fbf5b7 100%);
+    --bg-dark: #0a0a0a;
+    --text-cream: #f4ece1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg-dark); color: var(--text-cream); overflow-x: hidden; font-family: 'Montserrat', sans-serif; }
+
+.hidden { display: none !important; }
+.font-cinzel { font-family: 'Cinzel Decorative', serif; }
+.font-playfair { font-family: 'Playfair Display', serif; }
+.font-parisienne { font-family: 'Parisienne', cursive; font-size: 1.8rem; }
+.gold-text { background: var(--gold-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* PARTICLES */
+#particle-container { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+.petal, .pearl, .chocolate, .flower-icon { 
+    position: absolute; pointer-events: none; animation: luxury-fall linear forwards; 
+}
+@keyframes luxury-fall {
+    0% { transform: translateY(-10vh) rotate(0deg) scale(0.5); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg) scale(1.2); opacity: 0; }
+}
+
+/* AUTHENTICATION CARD */
+.auth-card {
+    height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px;
+    background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+}
+.input-group { position: relative; width: 100%; max-width: 250px; margin: 40px 0; }
+#password-input {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    color: white; text-align: center; font-size: 1.2rem; letter-spacing: 5px; padding: 10px;
+}
+.btn-royal {
+    background: transparent; border: 1px solid var(--gold); color: var(--gold);
+    padding: 12px 40px; font-family: 'Cinzel Decorative'; cursor: pointer; transition: 0.4s;
+}
+.btn-royal:hover { background: var(--gold); color: black; box-shadow: 0 0 20px var(--gold); }
+
+/* LUXE DOCK (Floating Music/Gifts) */
+.luxe-dock {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 20px; background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px); padding: 12px 25px; border-radius: 50px;
+    border: 1px solid rgba(212, 175, 55, 0.2); z-index: 1000;
+}
+.dock-item { background: transparent; border: none; color: var(--gold); font-size: 1.4rem; cursor: pointer; }
+
+/* SCRATCH & GALLERY (Mobile Optimized) */
+.scratch-frame-luxe {
+    width: 85vw; height: 110vw; margin: 20px auto; border: 1px solid var(--gold); padding: 5px;
+}
+.scratch-inner { position: relative; width: 100%; height: 100%; overflow: hidden; }
+#revealed-photo { width: 100%; height: 100%; object-fit: cover; }
+canvas { position: absolute; top: 0; left: 0; z-index: 5; }
+
+.vertical-timeline { display: flex; flex-direction: column; gap: 60px; padding: 40px 20px; }
+.timeline-item { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.img-wrapper { width: 75vw; height: 95vw; border: 1px solid var(--gold); padding: 4px; box-shadow: 0 20px 40px rgba(0,0,0,0.8); }
+.img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.left-drift { align-self: flex-start; transform: translateX(-5%); }
+.right-drift { align-self: flex-end; transform: translateX(5%); }
+
+/* THE SCROLL */
+.scroll-canvas {
+    width: 90%; margin: 50px auto; background: #fdf5e6; color: #2e1a05;
+    padding: 60px 30px; border-radius: 5px; border-left: 10px solid #d2b48c;
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.5);
+}

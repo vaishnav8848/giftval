@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Radhu | A Royal Memoir</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,400;1,700&family=Parisienne&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="particle-container"></div>
+    
+    <audio id="bgm-audio" loop><source src="bgm.mp3" type="audio/mpeg"></audio>
+    <audio id="fav-song"><source src="favorite.mp3" type="audio/mpeg"></audio>
+
+    <div id="envelope-wrapper">
+        <div class="envelope-container" id="main-envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-paper"></div>
+            <div class="wax-seal-premium">R</div>
+        </div>
+        <h2 class="luxe-label font-cinzel">Privileged Invitation</h2>
+    </div>
+
+    <section id="login-screen" class="hidden">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="font-cinzel gold-text">Security Gate</span>
+                <div class="divider"></div>
+            </div>
+            <h1 class="font-playfair italic">Identify the Muse</h1>
+            <div class="input-group">
+                <input type="password" id="password-input" placeholder="HER NAME" spellcheck="false">
+                <span class="input-focus-line"></span>
+            </div>
+            <button id="enter-btn" class="btn-royal">Unlock Realm</button>
+            <p id="error-msg" class="font-parisienne"></p>
+        </div>
+    </section>
+
+    <div id="main-content" class="hidden">
+        
+        <div class="luxe-dock">
+            <button class="dock-item" onclick="toggleMusic()" title="Her Song"><i class="fas fa-music"></i></button>
+            <button class="dock-item" onclick="spawnGift('choc')" title="Chocolates"><i class="fas fa-cookie-bite"></i></button>
+            <button class="dock-item" onclick="spawnGift('flower')" title="Flowers"><i class="fas fa-spa"></i></button>
+        </div>
+
+        <section id="step-2" class="page">
+            <div class="section-header">
+                <h2 class="font-parisienne gold-text">The First Memory</h2>
+            </div>
+            <div class="scratch-frame-luxe">
+                <div class="scratch-inner">
+                    <img src="photo1.jpg" id="revealed-photo">
+                    <canvas id="scratch-canvas"></canvas>
+                </div>
+            </div>
+            <p class="instruction-text font-montserrat">Brush the gold leaf to begin...</p>
+        </section>
+
+        <section id="step-3" class="page hidden">
+            <h2 class="font-cinzel gold-text centered">The Eras</h2>
+            <div class="vertical-timeline">
+                <div class="timeline-item left-drift">
+                    <div class="img-wrapper"><img src="photo2.jpg"></div>
+                    <span class="font-parisienne caption">The Beginning</span>
+                </div>
+                <div class="timeline-item right-drift">
+                    <div class="img-wrapper"><img src="photo3.jpg"></div>
+                    <span class="font-parisienne caption">The Bloom</span>
+                </div>
+                <div class="timeline-item center-focus">
+                    <div class="img-wrapper"><img src="photo4.jpg"></div>
+                    <span class="font-parisienne caption">Today's Magic</span>
+                </div>
+            </div>
+            <button class="btn-royal next-btn" onclick="nextPage('step-4')">Final Message</button>
+        </section>
+
+        <section id="step-4" class="page hidden">
+            <div class="scroll-canvas">
+                <div class="scroll-content">
+                    <div id="typewriter-text" class="font-playfair"></div>
+                    <div id="signature" class="hidden font-parisienne">With all my heart...</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
